@@ -1,0 +1,92 @@
+# Distributed AI Training Configuration
+
+# Training parameters
+training:
+  num_epochs: 10
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9
+  gradient_clip: 1.0
+  warmup_epochs: 1
+
+# Model parameters
+model:
+  name: resnet18
+  num_classes: 10
+  in_channels: 3
+  depth: 18
+
+# Data parameters
+data:
+  dataset: cifar10
+  data_path: ./data
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
+  augment: true
+
+# Distributed training
+distributed:
+  enabled: false
+  backend: nccl
+  init_method: env://
+  rank: 0
+  world_size: 1
+  master_addr: localhost
+  master_port: 29500
+
+# Model parallelism
+model_parallel:
+  enabled: false
+  num_partitions: 2
+  strategy: layer_wise
+
+# Optimization
+optimizer:
+  name: sgd
+  type: sgd
+  lr: 0.001
+  momentum: 0.9
+  weight_decay: 0.0001
+
+# Scheduler
+scheduler:
+  enabled: true
+  name: cosine
+  warmup_epochs: 1
+
+# Logging
+logging:
+  log_dir: ./logs
+  log_level: INFO
+  tensorboard: true
+  log_interval: 10
+  save_interval: 100
+
+# Checkpointing
+checkpoint:
+  checkpoint_dir: ./checkpoints
+  save_interval: 100
+  keep_best: true
+
+# Device
+device:
+  type: cpu
+  cuda_visible_devices: 0,1,2,3
+  mixed_precision: false
+
+# Validation
+validation:
+  enabled: true
+  interval: 1
+  split: 0.1
+
+# Random seed
+seed: 42
+
+# Model configuration
+model_config:
+  batch_norm_momentum: 0.1
+  batch_norm_epsilon: 1e-5
+  dropout_rate: 0.5
